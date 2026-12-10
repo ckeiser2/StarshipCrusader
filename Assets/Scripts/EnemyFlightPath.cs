@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyFlightPath : MonoBehaviour
@@ -12,6 +13,9 @@ public class EnemyFlightPath : MonoBehaviour
     [Min(0.05f)]
     [SerializeField]
     private float pointRadius = 0.25f;
+
+    [SerializeField] 
+    private bool alwaysDrawGizmos = false;
     
     public int PointCount
     {
@@ -101,5 +105,17 @@ public class EnemyFlightPath : MonoBehaviour
             Gizmos.DrawLine(currentPoint.position, nextPoint.position);
         }
     }
+    
+    private void OnDrawGizmos()
+    {
+        if (alwaysDrawGizmos)
+        {
+        
+            OnDrawGizmosSelected();
+        
+        }
+    
+    }
 
 }
+

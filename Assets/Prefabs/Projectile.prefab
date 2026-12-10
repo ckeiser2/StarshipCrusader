@@ -47,8 +47,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   projectileRigidBody: {fileID: 127823421536375672}
-  movementSpeed: 25
-  lifetime: 10
+  movementSpeed: 75
+  lifetime: 3
   damageAmount: 1
 --- !u!54 &127823421536375672
 Rigidbody:

@@ -62,6 +62,11 @@ public class EnemyPathFollower : MonoBehaviour
         
     }
 
+    public void AssignPath(EnemyFlightPath newFlightPath)
+    {
+        flightPath = newFlightPath;
+    }
+
     private void BeginPath()
     {
         transform.position = flightPath.GetPoint(0).position;
