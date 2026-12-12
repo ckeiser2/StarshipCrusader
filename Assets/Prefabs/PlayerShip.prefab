@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1314895637923112805}
   - component: {fileID: 9143242060354216614}
   - component: {fileID: 1698081889546659043}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RightWing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 7239044506215543702}
   - component: {fileID: 4049978586790788567}
   - component: {fileID: 8304271867062766193}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LeftBurn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189,7 +189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8026524471691559378}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RightWeaponPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -205,7 +205,7 @@ Transform:
   m_GameObject: {fileID: 1652789042388668712}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.821, y: 0, z: 2.396}
+  m_LocalPosition: {x: 0.821, y: -0.3, z: 4.02}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -226,6 +226,7 @@ GameObject:
   - component: {fileID: 5483034667320730895}
   - component: {fileID: 2869436823884532728}
   - component: {fileID: 6609899279662989522}
+  - component: {fileID: 2198826139321961112}
   m_Layer: 6
   m_Name: PlayerShip
   m_TagString: Player
@@ -261,7 +262,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f021cb85d3a791c4ebda7626511c91b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  movementSpeed: 10
+  movementSpeed: 15
   movementBounds: {fileID: 0}
   playerVisual: {fileID: 1938669610231659905}
   maximumPitchAngle: 20
@@ -363,6 +364,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &2198826139321961112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709622567527795964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c2eeeb855a981a499c5d21551bbf69c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDefeatController
+  playerHealth: {fileID: 501114405233691529}
+  gameStateManager: {fileID: 0}
 --- !u!1 &2144231495127296798
 GameObject:
   m_ObjectHideFlags: 0
@@ -374,7 +389,7 @@ GameObject:
   - component: {fileID: 474180237567822829}
   - component: {fileID: 8671189714558962069}
   - component: {fileID: 6916044263220294508}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Nose
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -462,7 +477,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1211974950537197163}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LeftWeaponPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -478,7 +493,7 @@ Transform:
   m_GameObject: {fileID: 2893002304507709299}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.92, y: 0, z: 2.396}
+  m_LocalPosition: {x: -0.92, y: -0.3, z: 3.99}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -493,9 +508,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1938669610231659905}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Visual
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -528,7 +543,7 @@ GameObject:
   - component: {fileID: 5560143697996392582}
   - component: {fileID: 2159628871058245828}
   - component: {fileID: 1980267454430097075}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LeftWing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -618,7 +633,7 @@ GameObject:
   - component: {fileID: 7170767057269217511}
   - component: {fileID: 1614552152357486164}
   - component: {fileID: 2779940760654507185}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LeftTail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -708,7 +723,7 @@ GameObject:
   - component: {fileID: 8392305094635952735}
   - component: {fileID: 8877082247336075646}
   - component: {fileID: 2734853080790100064}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LeftBooster
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -796,9 +811,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1583461845361716377}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SpaceShipModel
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -840,7 +855,7 @@ GameObject:
   - component: {fileID: 5897366477230603311}
   - component: {fileID: 4676837994530121361}
   - component: {fileID: 7206739234655318669}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CockPit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -930,7 +945,7 @@ GameObject:
   - component: {fileID: 1125784645626812431}
   - component: {fileID: 5549663023953358076}
   - component: {fileID: 2164499294012020685}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RightTail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1020,7 +1035,7 @@ GameObject:
   - component: {fileID: 8913728786816387096}
   - component: {fileID: 7246209664575035417}
   - component: {fileID: 2648316835975214889}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1110,7 +1125,7 @@ GameObject:
   - component: {fileID: 2602760679318852231}
   - component: {fileID: 4161808854848868248}
   - component: {fileID: 2482550073981060928}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RightBooster
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1198,9 +1213,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8999418934729817788}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: WeaponPoints
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1233,7 +1248,7 @@ GameObject:
   - component: {fileID: 672427197514939360}
   - component: {fileID: 7933450686948199911}
   - component: {fileID: 8673296206262450018}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RightBurn
   m_TagString: Untagged
   m_Icon: {fileID: 0}

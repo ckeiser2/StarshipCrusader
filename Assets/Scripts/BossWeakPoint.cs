@@ -2,22 +2,47 @@ using UnityEngine;
 
 public class BossWeakPoint : MonoBehaviour, IDamageable
 {
-    [SerializeField]
-    private Health weakPointHealth;
+    // [SerializeField]
+    // private Health weakPointHealth;
 
-    [Min(1)]
-    [SerializeField]
-    private int maximumHealth = 3;
+    [SerializeField] private BossController boss;
+
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField]
+    private ParticleSystem hitEffect;
+
+    private bool isVulnerable = false;
+
+    public void SetVulnerable(bool shouldBeVulnerable)
     {
-        weakPointHealth.Initialize(maximumHealth);
+        isVulnerable = shouldBeVulnerable;
     }
+    
+    // [Min(1)] 
+    // [SerializeField]
+    // private int maximumHealth = 3;
+    
+
 
     public void TakeDamage(int damageAmount)
     {
-        weakPointHealth.TakeDamage(damageAmount);
+        if (boss == null)
+        {
+            Debug.LogError("BossWeakpoint requires a BossController reference");
+            return;
+        }
+
+        if (isVulnerable == false)
+        {
+            return;
+        }
+
+        boss.TakeDamage(damageAmount);
+
+        if (hitEffect != null)
+        {
+            hitEffect.Play();
+        }
     }
 
 

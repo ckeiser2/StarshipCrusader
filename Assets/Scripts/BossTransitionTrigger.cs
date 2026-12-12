@@ -6,6 +6,8 @@ public class BossTransitionTrigger : MonoBehaviour
     private GameStateManager gameStateManager;
 
     private bool hasTriggered = false;
+    
+    
 
     private void OnTriggerEnter(Collider other)
     {

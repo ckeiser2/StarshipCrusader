@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class GameStateManager : MonoBehaviour
 {
@@ -23,6 +24,8 @@ public class GameStateManager : MonoBehaviour
         get;
         private set;
     }
+
+    public event Action<GameState> OnGameStateChanged;
     
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -76,6 +79,7 @@ public class GameStateManager : MonoBehaviour
             
             case GameState.Victory:
             case GameState.Defeat:
+                resultsAreActive = true;
                 resultsRoot.SetActive(true);
                 break;
             
@@ -102,15 +106,12 @@ public class GameStateManager : MonoBehaviour
 
         CurrentState = newState;
         ApplyCurrentState();
+
+        OnGameStateChanged?.Invoke(CurrentState);
         
         Debug.Log("Game State changed from: " + previousState + "to " + CurrentState);
     }
     
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     private bool IsValid()
     {
