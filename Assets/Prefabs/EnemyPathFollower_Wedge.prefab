@@ -159,7 +159,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad518eb82e720e6419069bc1c45e0714, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyFormation
-  enemyPrefab: {fileID: 6463128245565359678, guid: 719fd20a1c0c4a543a5c0fe22499a945, type: 3}
+  enemyPrefab: {fileID: 4377998356612377156, guid: 728a8070bd11c2e489a065c3c8300f84, type: 3}
   formationSlots:
   - {fileID: 6029483226980577959}
   - {fileID: 6622975730212276166}

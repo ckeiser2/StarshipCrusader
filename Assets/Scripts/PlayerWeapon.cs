@@ -4,65 +4,101 @@ using UnityEngine.InputSystem;
 
 public class PlayerWeapon : MonoBehaviour
 {
-    [Header("References")] [Tooltip("The projectile prefab")] [SerializeField]
-    private Projectile projectilePrefab;
+    [Header("References")]
+    [Tooltip("Primary projectile prefab")]
+    [SerializeField] private Projectile projectilePrefab;
 
-    [SerializeField]
-    private TargetingReticleController targetingReticleController;
+    [Tooltip("Secondary projectile prefab")]
+    [SerializeField] private Projectile secondaryProjectilePrefab;
+
+    [SerializeField] private TargetingReticleController targetingReticleController;
 
     [SerializeField] private Transform leftWeaponPoint;
-    
     [SerializeField] private Transform rightWeaponPoint;
+    [SerializeField] private Transform midWeaponPoint;
 
-    [Header("Firing")]
-    
+    [Header("Primary Weapon - Standard")]
     [Min(0.1f)]
-    [SerializeField]
-    private float shotPerSecond = 4f;
+    [SerializeField] private float M1shotPerSecond = 4f;
 
-    private float nextFireTime = 0f;
-    
+    private float M1nextFireTime = 0f;
+
+    [Header("Secondary Weapon - Heavy")]
+    [Min(0.1f)]
+    [SerializeField] private float M2shotPerSecond = 0.5f;
+
+    private float M2nextFireTime = 0f;
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        if (!IsFireInputHeld())
+        // Primary weapon
+        if (IsPrimaryFireInputHeld() && Time.time >= M1nextFireTime)
         {
-            return;
+            FirePrimary();
+            M1nextFireTime = Time.time + (1f / M1shotPerSecond);
         }
 
-       
-        if (Time.time < nextFireTime)
+        // Secondary weapon
+        if (IsSecondaryFireInputHeld() && Time.time >= M2nextFireTime)
         {
-            return;
+            FireSecondary();
+            M2nextFireTime = Time.time + (1f / M2shotPerSecond);
         }
-
-        Fire();
-
-        nextFireTime = Time.time + (1f / shotPerSecond);
     }
 
-    private bool IsFireInputHeld()
+    private bool IsPrimaryFireInputHeld()
     {
-        bool mouseFireHeld = Mouse.current != null && Mouse.current.leftButton.isPressed;
-        bool gamepadFireHeld = Gamepad.current != null && Gamepad.current.rightTrigger.isPressed;
+        bool mouseFireHeld = Mouse.current != null &&
+                             Mouse.current.leftButton.isPressed;
+
+        bool gamepadFireHeld = Gamepad.current != null &&
+                               Gamepad.current.rightTrigger.isPressed;
 
         return mouseFireHeld || gamepadFireHeld;
     }
-    
-    [ContextMenu("Fire Test Volley")]
 
-    private void Fire()
+    private bool IsSecondaryFireInputHeld()
     {
-        CreateProjectile(leftWeaponPoint);
-        CreateProjectile(rightWeaponPoint);
+        bool mouseFireHeld = Mouse.current != null &&
+                             Mouse.current.rightButton.isPressed;
+
+        bool gamepadFireHeld = Gamepad.current != null &&
+                               Gamepad.current.leftTrigger.isPressed;
+
+        return mouseFireHeld || gamepadFireHeld;
     }
 
-    private void CreateProjectile(Transform weaponPoint)
+    [ContextMenu("Fire Primary Volley")]
+    private void FirePrimary()
     {
-        Projectile newProjectile = Instantiate(projectilePrefab, weaponPoint.position, weaponPoint.rotation);
-        Vector3 aimDirection = targetingReticleController.GetAimDirection(weaponPoint.position);
-        
+        CreateProjectile(projectilePrefab, leftWeaponPoint);
+        CreateProjectile(projectilePrefab, rightWeaponPoint);
+    }
+
+    [ContextMenu("Fire Secondary Projectile")]
+    private void FireSecondary()
+    {
+        // Fire from the center of the ship.
+        CreateProjectile(secondaryProjectilePrefab, midWeaponPoint);
+    }
+
+    private void CreateProjectile(Projectile prefab, Transform weaponPoint)
+    {
+        if (prefab == null || weaponPoint == null)
+        {
+            return;
+        }
+
+        Projectile newProjectile = Instantiate(
+            prefab,
+            weaponPoint.position,
+            weaponPoint.rotation
+        );
+
+        Vector3 aimDirection =
+            targetingReticleController.GetAimDirection(weaponPoint.position);
+
         newProjectile.Initialize(aimDirection);
     }
 }

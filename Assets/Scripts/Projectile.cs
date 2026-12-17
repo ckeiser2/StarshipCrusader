@@ -1,47 +1,47 @@
-using System;
 using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    [Header("References")] [Tooltip("The Rigidbody use to move the projectile through the scene.")] [SerializeField]
-    private Rigidbody projectileRigidBody;
+    [Header("References")]
+    [Tooltip("The Rigidbody used to move the projectile.")]
+    [SerializeField] private Rigidbody projectileRigidBody;
 
-    [Header("Movement")] [SerializeField] private float movementSpeed = 40f;
+    [Header("Movement")]
+    [SerializeField] private float movementSpeed = 40f;
     [SerializeField] private float lifetime = 5f;
 
-    
     [Header("Damage")]
-    [Tooltip("The amount of health removed when the projectile hits a valid target ")]
+    [Tooltip("Amount of health removed when hitting a valid target.")]
     [Min(1)]
-    [SerializeField] 
-    private int damageAmount = 1;
-    
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private int damageAmount = 1;
+
+    public void Initialize(Vector3 direction)
     {
+        if (projectileRigidBody == null)
+        {
+            Debug.LogError("Projectile Rigidbody is missing!", this);
+            Destroy(gameObject);
+            return;
+        }
+
+        Vector3 normalizedDirection = direction.normalized;
+
+        transform.forward = normalizedDirection;
+
+        projectileRigidBody.linearVelocity = normalizedDirection * movementSpeed;
+
         Destroy(gameObject, lifetime);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        bool isDamageable = other.TryGetComponent(out IDamageable damageable);
-        if (isDamageable)
+        if (other.TryGetComponent(out IDamageable damageable))
         {
             damageable.TakeDamage(damageAmount);
         }
-        
+
         Debug.Log("Projectile overlapped: " + other.gameObject.name);
 
         Destroy(gameObject);
     }
-
-    public void Initialize(Vector3 direction)
-    {
-        Vector3 normalizedDirection = direction.normalized;
-        transform.forward = normalizedDirection;
-
-        projectileRigidBody.linearVelocity = normalizedDirection * movementSpeed;
-    }
-
 }
