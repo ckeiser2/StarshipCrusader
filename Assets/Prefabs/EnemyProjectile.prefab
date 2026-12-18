@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -856527505683190514, guid: 006d4e00cdfa194458a18a8a5e49f7f1, type: 3}
+      propertyPath: m_Volume
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 127823421536375672, guid: 006d4e00cdfa194458a18a8a5e49f7f1, type: 3}
       propertyPath: m_IsKinematic
       value: 1
@@ -118,6 +122,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2b5e71a090302a43b07de5ddde7b6ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurretProjectile
-  projectileSpeed: 25
-  projectileLifetime: 5
+  projectileSpeed: 75
+  projectileLifetime: 3
   damage: 1

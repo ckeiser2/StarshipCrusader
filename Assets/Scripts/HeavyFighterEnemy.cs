@@ -45,6 +45,7 @@ public class HeavyFighterEnemy : Enemy
     private void TrackPlayer()
     {
         Vector3 trackingPosition = playerTarget.position;
+        trackingPosition.y = transform.position.y;
         trackingPosition.z = transform.position.z;
 
         float maximumMovement = trackingSpeed * Time.deltaTime;

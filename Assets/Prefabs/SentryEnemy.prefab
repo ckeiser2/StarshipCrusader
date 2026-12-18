@@ -960,11 +960,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurretEnemy
   myHealth: {fileID: 8882660810461463002}
-  detectionRadius: 75
+  detectionRadius: 150
   fireRate: 3
   projectilePrefab: {fileID: 2761827493179116193, guid: 15aa6facc2a157d4799a071f01c0c625, type: 3}
   firePoint: {fileID: 3714635761899399147}
-  maxPredictionTime: 2
+  maxPredictionTime: 3
 --- !u!1 &5987544908473261105
 GameObject:
   m_ObjectHideFlags: 0
